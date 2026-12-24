@@ -29,3 +29,15 @@ Each decision records the chosen approach, context, consequences, and status. Re
 - **Status:** Accepted
 - **Decision:** UI components will not call the REST API directly.
 - **Reason:** This limits coupling to the current backend contract and makes response mapping and testing more manageable.
+
+### TD-005: Use a feature-based modular monolith with layered boundaries
+
+- **Status:** Accepted
+- **Decision:** Organize the application as a feature-based monolith while keeping domain contracts, application use cases, infrastructure adapters, and Next.js presentation concerns separate.
+- **Reason:** This supports parallel work without introducing microfrontend or monorepo complexity prematurely.
+
+### TD-006: Establish Vitest, React Testing Library, and Playwright
+
+- **Status:** Accepted
+- **Decision:** Use Vitest for unit tests, React Testing Library for component/integration tests, and Playwright for browser-level flows.
+- **Reason:** The testing layers match the planned boundaries: pure domain behavior, rendered application behavior, and search/detail navigation journeys.

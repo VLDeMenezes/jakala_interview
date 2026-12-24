@@ -3,8 +3,23 @@ import "./globals.css";
 import { SiteHeader } from "@/features/catalog/components/site-header";
 
 export const metadata: Metadata = {
-  title: "Dulces Pétalos",
-  description: "Catálogo de productos de la floristería Dulces Pétalos",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  title: {
+    default: "Dulces Pétalos | Catálogo de flores",
+    template: "%s | Dulces Pétalos",
+  },
+  description:
+    "Descubre flores y plantas de Dulces Pétalos: cuidados, precios y detalles de cada especie.",
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "es_ES",
+    siteName: "Dulces Pétalos",
+    title: "Dulces Pétalos | Catálogo de flores",
+    description: "Descubre flores y plantas de Dulces Pétalos.",
+  },
+  twitter: { card: "summary", title: "Dulces Pétalos | Catálogo de flores" },
+  robots: { index: true, follow: true },
   icons: {
     icon: "/logo_dulces_petalos.svg",
     apple: "/logo_dulces_petalos.svg",

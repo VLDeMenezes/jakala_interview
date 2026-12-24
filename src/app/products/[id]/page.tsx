@@ -1,6 +1,8 @@
 import { getProductDetail } from "@/application/product/get-product-detail";
 import { createProductRepository } from "@/infrastructure/repositories/product-repository-factory";
 import { fallbackProducts } from "@/infrastructure/repositories/product-fallback-data";
+import { createProductJsonLd, createProductMetadata } from "@/seo/product-metadata";
+import type { Product } from "@/domain/product/types";
 import {
   ProductDetail,
   ProductDetailMessage,
@@ -8,20 +10,43 @@ import {
 
 export const instant = false;
 
-export default async function ProductPage({ params }: { params: Promise<{ id: string }> }) {
-  const { id } = await params;
+async function findProduct(id: string): Promise<Product | null> {
   const mode = process.env.PRODUCT_DATA_MODE ?? "api-with-fallback";
   let product = mode !== "api" ? (fallbackProducts.find((item) => item.id === id) ?? null) : null;
-
-  if (mode !== "fallback")
+  if (mode !== "fallback") {
     try {
-      const remoteProduct = await getProductDetail(createProductRepository(), id);
-      if (remoteProduct) product = remoteProduct;
+      product = (await getProductDetail(createProductRepository(), id)) ?? product;
     } catch {
-      // Keep the local catalog available while the remote API certificate is fixed.
+      // Fallback data remains available when the API is unavailable.
     }
+  }
+  return product;
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> {
+  const { id } = await params;
+  const product = await findProduct(id);
+  if (!product) return { title: "Producto no encontrado", robots: { index: false, follow: false } };
+  return createProductMetadata(product);
+}
+
+export default async function ProductPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const product = await findProduct(id);
 
   if (!product)
     return <ProductDetailMessage role="alert">No encontramos este producto.</ProductDetailMessage>;
-  return <ProductDetail product={product} />;
+
+  const productJsonLd = createProductJsonLd(product);
+
+  return (
+    <>
+      <ProductDetail product={product} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: productJsonLd }} />
+    </>
+  );
 }

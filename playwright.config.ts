@@ -7,9 +7,10 @@ export default defineConfig({
   use: {
     baseURL: "http://localhost:3000",
     trace: "on-first-retry",
+    ignoreHTTPSErrors: true,
   },
   webServer: {
-    command: "npm run dev",
+    command: "PRODUCT_DATA_MODE=fallback npm run dev",
     url: "http://localhost:3000",
     reuseExistingServer: !process.env.CI,
   },

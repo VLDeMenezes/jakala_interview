@@ -4,7 +4,7 @@ import type { Product } from "@/domain/product/types";
 
 export function ProductCard({ product }: { product: Product }) {
   return (
-    <article className="rounded-m bg-neutral-100 p-4 shadow-e1">
+    <article className="rounded-m bg-neutral-100 p-4 shadow-e1 transition-transform duration-200 ease-out hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0">
       <h2 className="text-heading-6 font-bold">{product.name}</h2>
       <p className="mt-1 text-body-2 text-neutral-700">{product.binomialName}</p>
       <div className="relative mt-4 aspect-square overflow-hidden rounded-small">

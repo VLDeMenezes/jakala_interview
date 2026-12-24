@@ -15,6 +15,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="es" className="h-full antialiased">
       <body className="min-h-full flex flex-col">
+        <a
+          href="#main-content"
+          className="sr-only z-50 rounded-xs bg-neutral-100 px-4 py-2 text-body-2 text-neutral-1000 focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+        >
+          Saltar al contenido principal
+        </a>
         <SiteHeader />
         {children}
       </body>

@@ -13,7 +13,7 @@ export function ProductDetail({ product }: { product: Product }) {
 
   return (
     <main className="flex-1 bg-neutral-200 px-4 py-12 md:px-8 lg:px-12">
-      <div className="mx-auto max-w-[1200px]">
+      <div className="mx-auto max-w-300">
         <nav
           aria-label="Migas de pan"
           className="mb-12 flex items-center gap-3 text-body-2 text-neutral-700"
@@ -22,7 +22,7 @@ export function ProductDetail({ product }: { product: Product }) {
             Inicio
           </Link>
           <span aria-hidden="true">›</span>
-          <span>{product.name}</span>
+          <span aria-current="page">{product.name}</span>
         </nav>
         <section className="grid items-start gap-10 md:grid-cols-[minmax(0,600px)_1fr] md:gap-12">
           <div className="relative aspect-square overflow-hidden rounded-small">
@@ -47,8 +47,10 @@ export function ProductDetail({ product }: { product: Product }) {
               <li>· Fertilizar con {fertilizer}</li>
             </ul>
             <button
+              disabled
+              aria-disabled="true"
               type="button"
-              className="mt-8 rounded-full bg-secondary-500 px-5 py-3 text-body-2 text-neutral-100 transition-transform active:scale-[.98] hover:bg-secondary-600 focus-visible:outline-2 focus-visible:outline-secondary-500"
+              className="mt-8 rounded-full bg-secondary-600 px-5 py-3 text-body-2 text-neutral-100 transition-transform active:scale-[.98] hover:bg-secondary-500 focus-visible:outline-2 focus-visible:outline-secondary-500 cursor-not-allowed"
             >
               Añadir al carrito
             </button>

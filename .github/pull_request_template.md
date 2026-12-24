@@ -40,4 +40,3 @@
 ## Reviewer notes
 
 <!-- Mention trade-offs, open questions, or areas that need special attention. -->
-

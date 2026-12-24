@@ -105,12 +105,24 @@
 
   --radius-2xs: 8px;
   --radius-xs: 12px;
-  --radius-s: 24px;
+  /* Is not radius-s to avoid the exact class of tailwind */
+  --radius-small: 24px;
   --radius-m: 32px;
   --radius-l: 48px;
   --radius-xl: 64px;
   --radius-2xl: 96px;
   --radius-3xl: 120px;
+
+  --shadow-e0: 0px 0px 0px 0px #1b1c1d00;
+  --shadow-e1: 0px 2px 4px 0px #1b1c1d0a;
+  --shadow-e2: 0px 16px 32px -12px #585c5f1a;
+  --shadow-e3: 0px 16px 40px -8px #585c5f29;
+  --shadow-e4: 0px 16px 40px 0px #585c5f29;
+  --shadow-e5: 0px 2px 4px 0px #1b1c1d0a inset;
+  --shadow-e6: 0px 16px 32px -12px #585c5f1a inset;
+  --shadow-e7: 0px 25px 36.5px -7px #585c5f29 inset;
+  --shadow-e8: 0px 32px 33.2px -7px #585c5f29 inset;
+  --shadow-e9: 0px 4px 20px -5px #0092ff1f;
 }
 
 :root {

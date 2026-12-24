@@ -265,7 +265,8 @@ The tokens should be added to the Tailwind theme using semantic names. A future 
 
   --radius-2xs: 8px;
   --radius-xs: 12px;
-  --radius-s: 24px;
+  /* Is not radius-s to avoid the exact class of tailwind */
+  --radius-small: 24px;
   --radius-m: 32px;
   --radius-l: 48px;
   --radius-xl: 64px;

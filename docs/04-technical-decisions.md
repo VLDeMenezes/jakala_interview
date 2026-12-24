@@ -41,3 +41,9 @@ Each decision records the chosen approach, context, consequences, and status. Re
 - **Status:** Accepted
 - **Decision:** Use Vitest for unit tests, React Testing Library for component/integration tests, and Playwright for browser-level flows.
 - **Reason:** The testing layers match the planned boundaries: pure domain behavior, rendered application behavior, and search/detail navigation journeys.
+
+### TD-007: Resolve Home search through URL state in a Server Component
+
+- **Status:** Accepted
+- **Decision:** The Home reads `searchParams.q`, fetches the catalog on the server, and filters the mapped domain products before rendering.
+- **Reason:** Search is a catalog filter rather than a remote query; URL state makes results shareable and preserves SEO-friendly server-rendered HTML without duplicating transport logic in the client.

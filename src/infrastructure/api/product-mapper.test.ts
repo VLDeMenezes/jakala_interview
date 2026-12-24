@@ -28,8 +28,9 @@ describe("product mapper", () => {
   });
 
   it("maps a product collection while preserving its order", () => {
-    expect(mapProductDtosToProducts([productDto, { ...productDto, id: "product-2" }]))
-      .toHaveLength(2);
+    expect(mapProductDtosToProducts([productDto, { ...productDto, id: "product-2" }])).toHaveLength(
+      2,
+    );
     expect(mapProductDtosToProducts([productDto])[0]?.id).toBe("product-1");
   });
 });

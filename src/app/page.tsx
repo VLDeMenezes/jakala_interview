@@ -26,6 +26,7 @@ export default async function Home({ searchParams }: HomeProps) {
   return (
     <main id="main-content" className="flex-1 bg-neutral-200 px-4 py-12 md:px-8 lg:px-12">
       <div className="mx-auto flex max-w-300 flex-col gap-12">
+        <h1 className="sr-only">Flores para llenar de vida tus espacios</h1>
         <ProductSearch initialValue={q} />
         {source === "api" && products.length === 0 ? (
           <CatalogError />
